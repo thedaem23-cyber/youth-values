@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Интерактивный исследовательский проект о нравственных ценностях современной молодёжи стран СНГ.">
+  <title>Поколение — ценности и перемены</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home"><span class="brand-mark">П</span><span>ПОКОЛЕНИЕ<span class="brand-light"> / ИССЛЕДОВАНИЕ</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+    <nav id="mainNav">
+      <a href="#about">О проекте</a><a href="#directions">Направления</a><a href="#data">Данные</a><a href="#survey">Опрос</a><a href="#sources">Источники</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">МОЛОДЁЖЬ · ОБЩЕСТВО · СНГ</p>
+        <h1>Ценности<br><em>нового поколения.</em></h1>
+        <p class="hero-lead">Как молодые люди понимают традиционные и современные нравственные ценности — и что влияет на их взгляды сегодня?</p>
+        <div class="hero-actions"><a class="button button-dark" href="#data">Исследовать данные <span>↗</span></a><a class="text-link" href="#about">Узнать о проекте ↓</a></div>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/images/hero.jpg" alt="Фотография молодёжи для главной страницы" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <div class="image-placeholder"><span>ВАША ФОТОГРАФИЯ</span><small>Добавьте файл <b>hero.jpg</b><br>в папку assets/images</small></div>
+        <div class="hero-sticker">ГОЛОС<br>ПОКОЛЕНИЯ</div>
+      </div>
+      <div class="hero-bottom"><span>01 — ЦЕННОСТИ</span><span>ИНТЕРАКТИВНОЕ ИССЛЕДОВАНИЕ</span><span>2026</span></div>
+    </section>
+
+    <section class="intro section" id="about">
+      <div class="section-kicker">01 / О ПРОЕКТЕ</div>
+      <div><h2>Не готовые ответы.<br><em>А пространство для диалога.</em></h2>
+        <p>Проект исследует, какие нравственные ориентиры важны современной молодёжи, как сочетаются традиции и новые общественные представления и отличаются ли взгляды молодых людей в разных странах и возрастных группах.</p>
+      </div>
+    </section>
+
+    <section class="directions section" id="directions">
+      <div class="section-heading"><div><div class="section-kicker">02 / ТЕМЫ ИССЛЕДОВАНИЯ</div><h2>Ценности —<br><em>в разных измерениях.</em></h2></div><p>Выберите направление, чтобы перейти к его содержанию.</p></div>
+      <div class="topic-grid">
+        <a class="topic-card topic-peach" href="#data"><span>01</span><h3>Традиционные<br>ценности</h3><p>Семья, уважение, культура, преемственность поколений.</p><b>Изучить ↗</b></a>
+        <a class="topic-card topic-aqua" href="#data"><span>02</span><h3>Современные<br>ценности</h3><p>Самореализация, независимость, личные границы и выбор.</p><b>Изучить ↗</b></a>
+        <a class="topic-card topic-gray" href="#data"><span>03</span><h3>Права<br>человека</h3><p>Достоинство, равенство, свобода мнения и уважение.</p><b>Изучить ↗</b></a>
+        <a class="topic-card topic-coral" href="#data"><span>04</span><h3>Образование<br>и возможности</h3><p>Доступ к обучению, знаниям и профессиональному развитию.</p><b>Изучить ↗</b></a>
+        <a class="topic-card topic-gray" href="#data"><span>05</span><h3>Экология<br>и ответственность</h3><p>Отношение к окружающей среде и будущему.</p><b>Изучить ↗</b></a>
+        <a class="topic-card topic-aqua" href="#survey"><span>06</span><h3>Социальная<br>активность</h3><p>Волонтёрство, взаимопомощь и участие в жизни общества.</p><b>Изучить ↗</b></a>
+      </div>
+    </section>
+
+    <section class="data-section section" id="data">
+      <div class="section-heading"><div><div class="section-kicker">03 / ИНТЕРАКТИВНАЯ СТАТИСТИКА</div><h2>Посмотри на данные<br><em>под другим углом.</em></h2></div><p>Выберите страну и возрастную группу. По мере наполнения базы здесь появятся сопоставимые показатели из проверенных источников.</p></div>
+      <div class="filters">
+        <label>СТРАНА<select id="country"><option>Все страны</option><option>Казахстан</option><option>Россия</option><option>Беларусь</option><option>Армения</option><option>Азербайджан</option><option>Кыргызстан</option><option>Узбекистан</option><option>Таджикистан</option><option>Молдова</option></select></label>
+        <label>ВОЗРАСТ<select id="age"><option>Все возрастные группы</option><option>15–17 лет</option><option>18–24 года</option><option>25–29 лет</option></select></label>
+        <span class="data-note">Фильтры — демонстрация интерфейса; набор данных ещё формируется.</span>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>ОХВАТ ИССЛЕДОВАНИЯ</span><strong>9</strong><small>стран в выбранной географии</small></article>
+        <article class="stat-card"><span>ВОЗРАСТНЫЕ ГРУППЫ</span><strong>3</strong><small>для сравнительного анализа</small></article>
+        <article class="stat-card"><span>НАПРАВЛЕНИЯ</span><strong>6</strong><small>тематических блоков</small></article>
+      </div>
+      <div class="chart-panel"><div class="chart-title"><div><span class="section-kicker">ПРИМЕР ВИЗУАЛИЗАЦИИ</span><h3>Как будут выглядеть показатели</h3></div><span class="tag">ДЕМО · НЕ ФАКТИЧЕСКИЕ ДАННЫЕ</span></div><canvas id="demoChart" aria-label="Демонстрационный график"></canvas><p class="chart-foot">График показывает только принцип отображения. Числа здесь условные и не должны использоваться в учебной работе как результаты исследования.</p></div>
+    </section>
+
+    <section class="survey-section section" id="survey">
+      <div class="survey-copy"><div class="section-kicker">04 / ТВОЁ МНЕНИЕ</div><h2>А что важно<br><em>именно тебе?</em></h2><p>Небольшой демонстрационный опрос. После подключения базы данных ответы можно будет сохранять и подсчитывать в общей статистике.</p></div>
+      <form id="surveyForm" class="survey-card">
+        <label for="valueChoice">Какая ценность для тебя сейчас наиболее важна?</label>
+        <select id="valueChoice" required><option value="">Выбери ответ</option><option>Семья и близкие</option><option>Свобода и независимость</option><option>Образование и развитие</option><option>Справедливость и равенство</option><option>Здоровье и безопасность</option><option>Помощь другим</option></select>
+        <button class="button button-dark" type="submit">Отправить ответ ↗</button>
+        <p id="surveyMessage" class="form-message">В демоверсии ответ не отправляется на сервер.</p>
+      </form>
+    </section>
+
+    <section class="sources section" id="sources">
+      <div class="section-kicker">05 / ПРОЗРАЧНОСТЬ ИССЛЕДОВАНИЯ</div><h2>Цифры должны<br><em>иметь источник.</em></h2>
+      <p>Для каждого показателя на итоговом сайте будут указаны организация, название исследования, год, возрастная группа, география и ссылка на первоисточник. Несопоставимые данные не будут объединяться в один рейтинг.</p>
+      <div class="source-list"><div><b>01</b><span>Статистический комитет СНГ</span><small>Региональная статистика</small></div><div><b>02</b><span>UNFPA</span><small>Молодёжь и демографические исследования</small></div><div><b>03</b><span>World Values Survey</span><small>Ценностные установки и общественные взгляды</small></div><div><b>04</b><span>Национальные статистические службы</span><small>Данные по отдельным странам</small></div></div>
+    </section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-mark">П</span><span>ПОКОЛЕНИЕ</span></a><span>Учебный исследовательский проект · 2026</span><a href="#home">Наверх ↑</a></footer>
+  <script src="script.js"></script>
+</body></html>
