@@ -12,7 +12,19 @@ function renderSingle(){[...tabs.children].forEach((b,i)=>{b.classList.toggle('a
 filters.forEach(f=>f.onchange=()=>{studyChoice=0;render()});document.getElementById('resetFilters').onclick=()=>{filters.forEach(f=>f.selectedIndex=0);selectTopic(0)};render();
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)nav.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-15% 0px -60% 0px'});document.querySelectorAll('section[id]').forEach(s=>observer.observe(s));
 const mapCountries=[...document.querySelectorAll('[data-country]')];const mapButtons=document.getElementById('mapButtons');function chooseCountry(c){filters[0].value=c;studyChoice=0;render();syncMap();}function syncMap(){mapCountries.forEach(p=>{p.classList.toggle('has-data',studies.some(s=>s.country===p.dataset.country));p.classList.toggle('selected',filters[0].value===p.dataset.country);p.setAttribute('aria-pressed',filters[0].value===p.dataset.country)});mapButtons.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.name===filters[0].value));}mapCountries.forEach(p=>{p.onclick=()=>chooseCountry(p.dataset.country);p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();chooseCountry(p.dataset.country)}}});[...new Set(mapCountries.map(p=>p.dataset.country))].sort().forEach(c=>{const b=document.createElement('button');b.className='reset';b.dataset.name=c;b.textContent=c+(studies.some(s=>s.country===c)?' •':'');b.title=studies.some(s=>s.country===c)?'Есть данные исследования':'Нет данных исследования';b.onclick=()=>chooseCountry(c);mapButtons.append(b)});filters[0].addEventListener('change',syncMap);document.getElementById('resetFilters').addEventListener('click',syncMap);document.getElementById('ageCount').textContent=new Set(studies.map(s=>s.age)).size;syncMap();
+function refreshFilterOptions(){
+ const main=s=>/^(WVS|EVS)/.test(s.title);
+ const pool=studies.filter(s=>(filters[0].selectedIndex===0?main(s):s.country===filters[0].value)&&s.rows.some(r=>!topic||r[2]===topic));
+ const ageGroups=[['Основное исследование WVS / EVS',['18–34 года','18–24 года','25–29 лет','30–34 года']],['Дополнительные исследования',['15–17 лет','15–19 лет','15–24 года','17–19 лет','18–23 года','20–22 года','20–24 года','15–49 лет']]];
+ const eduGroups=[['Общие уровни ISCED',['Низкий (ISCED 0–2)','Средний (ISCED 3–4)','Высокий (ISCED 5–8)']],['Подробные уровни ISCED',['Среднее общее (ISCED 2–3)','Послесреднее (ISCED 4)','Краткий цикл высшего (ISCED 5)','Высшее (ISCED 6–8)']],['Дополнительные исследования',['Студенты вузов']]];
+ function rebuild(el,placeholder,groups,available){const prev=el.value;el.replaceChildren(new Option(placeholder));const seen=new Set();for(const [label,values] of groups){const g=document.createElement('optgroup');g.label=label;for(const v of values){if(available.has(v)&&!seen.has(v)){g.append(new Option(v));seen.add(v)}}if(g.children.length)el.append(g)}for(const v of available){if(v&&!seen.has(v))el.append(new Option(v))}if([...el.options].some(o=>o.value===prev))el.value=prev;}
+ rebuild(filters[1],'Все группы',ageGroups,new Set(pool.map(s=>s.age)));
+ const age=filters[1].selectedIndex===0?null:filters[1].value;
+ const eligible=pool.filter(s=>age?s.age===age:!main(s)||s.age==='18–34 года');
+ rebuild(filters[2],'Все уровни',eduGroups,new Set(eligible.map(s=>s.education).filter(Boolean)));
+}
 function render(){
+ refreshFilterOptions();
  const old=document.getElementById('comparisonControls');if(old)old.remove();
  if(filters[0].selectedIndex!==0){renderSingle();return;}
  [...tabs.children].forEach((b,i)=>{b.classList.toggle('active',i===topic);b.setAttribute('aria-pressed',i===topic)});
