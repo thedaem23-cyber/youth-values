@@ -64,13 +64,15 @@
       </div></div>
     </section>
     <section class="survey-section section" id="survey">
-      <div class="survey-copy"><div class="section-kicker">04 / ТВОЁ МНЕНИЕ</div><h2>А что важно<br><em>именно тебе?</em></h2><p>Небольшой демонстрационный опрос. После подключения базы данных ответы можно будет сохранять и подсчитывать в общей статистике.</p></div>
+      <div class="survey-copy"><div class="section-kicker">04 / ТВОЁ МНЕНИЕ</div><h2>А что важно<br><em>именно тебе?</em></h2><p>Добровольный опрос для участников 18–34 лет. 10 вопросов, около 3 минут. Имена и контакты не запрашиваются. Ответы сохраняются в Supabase; Cloudflare проверяет запросы на автоматизацию. Результаты отражают мнения посетителей, а не всей молодёжи СНГ.</p></div>
       <form id="surveyForm" class="survey-card">
-        <label for="valueChoice">Какая ценность для тебя сейчас наиболее важна?</label>
-        <select id="valueChoice" required><option value="">Выбери ответ</option><option>Семья и близкие</option><option>Свобода и независимость</option><option>Образование и развитие</option><option>Справедливость и равенство</option><option>Здоровье и безопасность</option><option>Помощь другим</option></select>
-        <button class="button button-dark" type="submit">Отправить ответ ↗</button>
-        <p id="surveyMessage" class="form-message">В демоверсии ответ не отправляется на сервер.</p>
+        <p id="surveyProgress" aria-live="polite"></p><progress id="surveyBar" max="10" value="0"></progress>
+        <label for="surveyAnswer" id="surveyQuestion"></label><select id="surveyAnswer" required></select>
+        <div id="surveyCaptcha" hidden><div id="turnstileBox"></div></div>
+        <div class="survey-actions"><button type="button" id="surveyBack" class="reset">Назад</button><button type="submit" id="surveyNext" class="button button-dark">Далее</button></div>
+        <p id="surveyMessage" class="form-message" role="status"></p>
       </form>
+      <div class="survey-card survey-results"><h3>Результаты опроса посетителей</h3><p>Главная жизненная ценность. Показаны только варианты с пятью и более голосами; проценты от неполной выборки не рассчитываются.</p><div id="surveyResults" aria-live="polite">Загрузка…</div><button type="button" class="reset" id="refreshSurvey">Обновить результаты</button></div>
     </section>
 
     <section class="sources section" id="sources">
@@ -81,4 +83,5 @@
   </main>
   <footer><a class="brand" href="#home"><span class="brand-mark">П</span><span>ПОКОЛЕНИЕ</span></a><span>Учебный исследовательский проект · 2026</span><a href="#home">Наверх ↑</a></footer>
   <script src="script.js"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" defer></script>
 </body></html>
