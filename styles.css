@@ -14,3 +14,22 @@
 
 /* V8.3 compact analytics */
 .dashboard{overflow:visible}.dash-nav{border-radius:24px 0 0 24px;align-self:start;position:sticky;top:90px}.dash-main{padding:20px}.dash-charts{grid-template-columns:minmax(0,1fr)}.dash-charts #studyPanel{padding:16px 20px}.dash-charts #studyPanel h3{margin:0 0 8px}.dash-charts #studyPanel p{margin:6px 0}.chart-foot,.data-note{font-size:12px;color:#455c5b}.map-panel svg{max-height:238px}.map-panel{margin-bottom:12px}.map-panel h3{margin:4px 0 10px}.map-panel p{margin:8px 0}.stat-card{padding:18px}.compare-row{padding:9px 4px;align-items:center;font-size:14px}.compare-row[aria-pressed=true]{background:#eef7f5;border-radius:8px}.compare-row:hover:not(:disabled){background:#f0f7f6;border-radius:8px}.compare-track{height:12px}.comparison-summary{font-size:13px;line-height:1.6;background:#eef7f5;padding:12px;border-radius:10px}.single-bars .compare-row span:first-child{overflow-wrap:anywhere}.data-section .section-heading{margin-bottom:26px}.data-section{padding-top:72px;padding-bottom:72px}@media(max-width:1000px){.dash-nav{position:static;border-radius:24px 24px 0 0}}@media(max-width:650px){.dash-main{padding:12px}.map-panel svg{max-height:180px}.compare-row{font-size:13px}.chart-panel{padding:14px}.data-section{padding-top:48px;padding-bottom:48px}}
+
+/* V8.3.1: constrain mobile dashboard grid and scroll only navigation */
+@media (max-width:1000px){
+  .dashboard{grid-template-columns:minmax(0,1fr);width:100%;min-width:0}
+  .dash-nav,.dash-main,.dash-charts,.stats-grid,.filters,.chart-panel,.selection-panel{min-width:0;max-width:100%}
+  .dash-nav #dashTabs{min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain}
+  .dash-nav #dashTabs button{flex:0 0 auto}
+  .filters label,.filters select,#studyPanel select,.comparison-controls select{min-width:0;max-width:100%}
+  .compare-row{grid-template-columns:minmax(0,1fr) auto}
+  .compare-row span:first-child{overflow-wrap:anywhere}
+  .map-panel svg{display:block;max-width:100%;height:auto}
+  .chart-panel,.selection-panel{overflow-wrap:anywhere}
+}
+@media (max-width:650px){
+  .filters label{flex:1 1 100%;min-width:0;width:100%}
+  .stats-grid,.dash-charts{grid-template-columns:minmax(0,1fr)}
+  .dash-top{flex-wrap:wrap;gap:8px}
+  .survey-card,.survey-card select,.survey-card label{min-width:0;max-width:100%}
+}
