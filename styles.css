@@ -33,3 +33,5 @@
   .dash-top{flex-wrap:wrap;gap:8px}
   .survey-card,.survey-card select,.survey-card label{min-width:0;max-width:100%}
 }
+
+.selection-panel{padding:12px 18px!important}.selection-panel p{margin:5px 0!important}
